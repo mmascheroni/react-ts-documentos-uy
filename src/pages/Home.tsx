@@ -19,7 +19,7 @@ const TOOLS = [
     {
         to: "/cedula",
         title: "Cédula de Identidad",
-        badge: "8 dígitos · Módulo 10",
+        badge: "8 dígitos",
         description:
             "Validá cédulas con o sin guion, verificá su dígito verificador o generá números válidos para pruebas.",
         icon: IdCard,
@@ -27,7 +27,7 @@ const TOOLS = [
     {
         to: "/rut",
         title: "RUT (DGI)",
-        badge: "12 dígitos · Módulo 11",
+        badge: "12 dígitos",
         description:
             "Comprobá números de RUT empresariales desglosando empresa y sucursal, o generá RUTs aleatorios y manuales.",
         icon: Building2,
