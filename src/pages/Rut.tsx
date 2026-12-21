@@ -1,57 +1,17 @@
-import { useState } from "react";
-
+import { Building2 } from "lucide-react";
+import { DocumentToolPage } from "../components/DocumentToolPage";
 import { RutValidator } from "../components/RutValidator";
 import { RutGenerator } from "../components/RutGenerator";
 
 export default function Rut() {
-    const [mode, setMode] = useState<"validar" | "generar">("validar");
-
     return (
-        <div className="space-y-6">
-
-            <h1 className="text-2xl font-bold">RUT</h1>
-
-            {/* Tabs */}
-            <div className="inline-flex rounded-md border border-zinc-800 bg-zinc-900 overflow-hidden ">
-    
-            <button
-                onClick={() => setMode("validar")}
-                className={`
-                    px-4 py-2 text-sm transition cursor-pointer
-                    ${
-                        mode === "validar"
-                            ? "bg-zinc-800 text-white"
-                            : "text-zinc-400 hover:text-white hover:bg-zinc-800"
-                    }
-                `}
-            >
-                Validar
-            </button>
-
-            <button
-                onClick={() => setMode("generar")}
-                className={`
-                    px-4 py-2 text-sm transition cursor-pointer
-                    ${
-                        mode === "generar"
-                            ? "bg-zinc-800 text-white"
-                            : "text-zinc-400 hover:text-white hover:bg-zinc-800"
-                    }
-                `}
-            >
-                Generar
-            </button>
-
-        </div>
-
-            <div className="border border-zinc-800 rounded-lg p-4 bg-zinc-900/60">
-                {mode === "validar" ? (
-                    <RutValidator />
-                ) : (
-                    <RutGenerator />
-                )}
-            </div>
-
-        </div>
+        <DocumentToolPage
+            title="RUT Empresarial"
+            subtitle="Validá el Registro Único Tributario (DGI) o calculá RUTs aleatorios y por empresa."
+            formatHint="21.508.431.001-8"
+            icon={<Building2 className="h-5 w-5" />}
+            validator={<RutValidator />}
+            generator={<RutGenerator />}
+        />
     );
 }

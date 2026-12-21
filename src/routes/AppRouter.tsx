@@ -8,17 +8,16 @@ import NotFound from "../pages/NotFound";
 import Layout from "../components/Layout";
 
 function AppRouter() {
-  return (
-    <Routes>
-      <Route element={<Layout />}>
-        <Route path="/" element={<Home />} />
-        <Route path="/rut" element={<Rut />} />
-        <Route path="/cedula" element={<Cedula />} />
-      </Route>
-
-      <Route path="*" element={<NotFound />} />
-    </Routes>
-  );
+    return (
+        <Routes>
+            <Route element={<Layout />}>
+                <Route path="/" element={<Home />} />
+                <Route path="/rut" element={<Rut />} />
+                <Route path="/cedula" element={<Cedula />} />
+                <Route path="*" element={<NotFound />} />
+            </Route>
+        </Routes>
+    );
 }
 
 export default AppRouter;
